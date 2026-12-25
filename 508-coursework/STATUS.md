@@ -23,10 +23,9 @@
 
 ## 期末项目：Reactive Avatar / 小可
 
-- 当前论文对应：小可 v0.3，源码 `/Users/cici/Documents/xu/小可-v0.3/xiaoke-v0.3-source/`
+- 当前论文对应：小可 v0.3，源码在 `projects/xiaoke/`（独立仓库：<https://github.com/yiyangzhao23/xiaoke-v0.3>）
 - 早期线上原型：<https://reactive-avatar.pages.dev>
-- 早期源码：`/Users/cici/Documents/GitHub/week-06pre/`
-  （remote：`git@github.com:yiyangzhao23/reactive-avatar.git`）
+- 早期源码：<https://github.com/yiyangzhao23/reactive-avatar>
 - 对应周次：06（原型）、09（Reslides）、10（部署与测试展示）、11（论文）
 
 ## 非 DHG508 内容（已写入 .gitignore，不提交）

@@ -1,7 +1,8 @@
 # Week 10 · Reactive Avatar project showcase
 
 Slides: [slides.md](slides.md)  
-Live project: https://reactive-avatar.pages.dev
+Live project: https://reactive-avatar.pages.dev  
+Source: https://github.com/yiyangzhao23/reactive-avatar
 
 ## Run the deck
 

@@ -22,8 +22,8 @@
 
 ## 期末项目：Reactive Avatar / 小可
 
-- 当前论文对应：小可 v0.3，源码 `/Users/cici/Documents/xu/小可-v0.3/xiaoke-v0.3-source/`
-- 早期线上原型：<https://reactive-avatar.pages.dev>（`/Users/cici/Documents/GitHub/week-06pre/`）
+- 当前论文对应：小可 v0.3，源码在 `projects/xiaoke/`（独立仓库：<https://github.com/yiyangzhao23/xiaoke-v0.3>）
+- 早期线上原型：<https://reactive-avatar.pages.dev>（<https://github.com/yiyangzhao23/reactive-avatar>）
 - 测试（在项目仓库运行）：
 
 ```sh
