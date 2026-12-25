@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>875 S Bundy · 13 June 1994 — 现场记录模拟</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="mast-left">
+      <div class="kicker">A HISTORICAL SIMULATION · WEEK 8</div>
+      <h1>875 <span>S</span> BUNDY</h1>
+      <div class="sub">People v. O.J. Simpson · 13 June 1994 · 01:30–04:15 · Brentwood, Los Angeles</div>
+    </div>
+    <div class="mast-right">
+      <div class="clockbox">
+        <span class="clock-label">SCENE LOG</span>
+        <span id="clock" class="clock">01:30</span>
+        <span id="apiState" class="api-state">checking model…</span>
+      </div>
+      <div class="mast-buttons">
+        <button class="ghost" id="keyBtn" type="button">模型设置</button>
+        <button class="ghost" id="whyBtn" type="button">为什么不是电影？</button>
+        <button class="ghost" id="howBtn" type="button">怎么玩 / 方法</button>
+        <button class="ghost" id="resetBtn" type="button">重新开始</button>
+      </div>
+    </div>
+  </header>
+
+  <noscript><p class="notice">这个模拟需要 JavaScript。请通过 <code>python3 server.py</code> 打开，而不是直接双击 HTML。</p></noscript>
+
+  <p class="lede">
+    你是 1994 年 6 月 13 日凌晨被派到 Bundy 现场的一名记录员。真实的第一响应者已经来过，两名死者仍在原处。
+    你的工作不是猜出凶手，而是决定：看什么、拍什么、量什么、装什么、留下什么。你写下的记录，会变成后来者能使用的证据——也可能变成被攻击的缺口。
+  </p>
+
+  <div class="notice">
+    <strong>历史模拟。</strong> 两名真实的人在这里被谋杀。页面不使用血腥图像、尸体轮廓或真实现场照片；平面图为示意，不按比例。
+    <button class="inline-link" id="sourcesBtn" type="button">来源与“证据 / 推断 / 虚构”标记</button>
+  </div>
+
+  <main class="layout">
+    <section class="map-panel" aria-label="现场平面图">
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">PLAN · NOT TO SCALE</span>
+          <h2>前走道、台阶与北侧花园</h2>
+        </div>
+        <div class="legend">
+          <span>WASD / 方向键 走动 · E 调查</span>
+          <span><i class="swatch swatch-ev"></i>物证图标 + 编号</span>
+          <span><i class="swatch swatch-you"></i>你</span>
+          <span><i class="swatch swatch-npc"></i>REYES</span>
+        </div>
+      </div>
+
+      <div class="map-wrap">
+        <svg id="map" viewBox="0 0 1100 700" role="group" aria-label="875 South Bundy Drive 前走道示意图">
+          <defs>
+            <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+              <path d="M25 0H0V25" fill="none" stroke="#314244" stroke-width="0.7"/>
+            </pattern>
+            <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="#52686a" stroke-width="0.6" opacity="0.45"/>
+            </pattern>
+            <pattern id="grass" width="16" height="16" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="4" r="0.9" fill="#3f5a4a"/>
+              <circle cx="11" cy="11" r="0.7" fill="#35503f"/>
+              <circle cx="8" cy="2" r="0.5" fill="#46604e"/>
+            </pattern>
+            <pattern id="tiles" width="26" height="10" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="10" stroke="#7f9490" stroke-width="0.8" opacity="0.3"/>
+            </pattern>
+            <pattern id="pickets" width="14" height="8" patternUnits="userSpaceOnUse">
+              <line x1="4" y1="0" x2="4" y2="8" stroke="#8c9c8e" stroke-width="1.1" opacity="0.5"/>
+            </pattern>
+            <pattern id="pave" width="18" height="18" patternUnits="userSpaceOnUse">
+              <circle cx="4" cy="4" r="0.7" fill="#5c706e" opacity="0.5"/>
+              <circle cx="13" cy="12" r="0.5" fill="#54686a" opacity="0.4"/>
+            </pattern>
+            <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="4" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <symbol id="ev-glove" viewBox="0 0 24 24">
+              <path d="M6 15c0-4 2.5-7 6-7s6 3 6 7v2c0 3.5-2.5 5.5-6 5.5S6 20.5 6 17z" fill="#8a6a4a" stroke="#efe3c8" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M9 10V7M12 9V6M15 10V8" stroke="#efe3c8" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M6 15l-2-2" stroke="#efe3c8" stroke-width="1.4" stroke-linecap="round"/>
+            </symbol>
+            <symbol id="ev-cap" viewBox="0 0 24 24">
+              <path d="M5 14a7 7 0 0 1 14 0z" fill="#5f7a96" stroke="#efe3c8" stroke-width="1.2" stroke-linejoin="round"/>
+              <rect x="4" y="14" width="16" height="3.5" rx="1.5" fill="#44607a" stroke="#efe3c8" stroke-width="1"/>
+              <circle cx="12" cy="5.5" r="1.3" fill="#efe3c8"/>
+            </symbol>
+            <symbol id="ev-envelope" viewBox="0 0 24 24">
+              <rect x="4" y="7" width="16" height="11" rx="1.2" fill="#efe3c8" stroke="#2a2118" stroke-width="1"/>
+              <path d="M4.5 8l7.5 5.5L19.5 8" fill="none" stroke="#8a7350" stroke-width="1.1"/>
+            </symbol>
+            <symbol id="ev-pager" viewBox="0 0 24 24">
+              <rect x="7" y="5" width="10" height="15" rx="2" fill="#2a3436" stroke="#efe3c8" stroke-width="1"/>
+              <rect x="9" y="8" width="6" height="4" rx=".6" fill="#8fbf9f"/>
+              <circle cx="12" cy="16" r="1" fill="#efe3c8"/>
+            </symbol>
+            <symbol id="ev-drops" viewBox="0 0 24 24">
+              <path d="M12 4c2.6 3.4 4 5.6 4 7.6a4 4 0 1 1-8 0C8 9.6 9.4 7.4 12 4z" fill="#8c312c" stroke="#d9a39c" stroke-width=".8"/>
+              <circle cx="7" cy="18" r="1.5" fill="#8c312c"/>
+              <circle cx="17" cy="18.5" r="1.1" fill="#8c312c"/>
+            </symbol>
+            <symbol id="ev-prints" viewBox="0 0 24 24">
+              <g fill="none" stroke="#b4544a" stroke-width="1.3" stroke-linecap="round">
+                <path d="M8 4.5c1.5 0 2.2 1.5 2.2 4 0 2.1-.5 3.2-.5 5 0 1.9-.7 3.2-1.9 3.2S6 15.4 6 13.5c0-1.8.3-2.9.3-5C6.3 6 6.5 4.5 8 4.5z"/>
+                <path d="M16 8.5c1.3 0 2 1.3 2 3.6 0 1.9-.5 2.8-.5 4.5 0 1.7-.6 2.8-1.7 2.8s-1.7-1.1-1.7-2.8c0-1.7.3-2.6.3-4.5 0-2.3.3-3.6 1.6-3.6z"/>
+              </g>
+            </symbol>
+            <symbol id="ev-gate" viewBox="0 0 24 24">
+              <rect x="5" y="3" width="2.6" height="18" rx="1" fill="#b8a16a"/>
+              <rect x="16.4" y="3" width="2.6" height="18" rx="1" fill="#b8a16a"/>
+              <path d="M7.6 6h8.8M7.6 10h8.8M7.6 14h8.8M7.6 18h8.8" stroke="#b8a16a" stroke-width="1.4"/>
+              <circle cx="17.5" cy="7" r="1.6" fill="#8c312c"/>
+              <circle cx="11" cy="19" r="1.4" fill="#8c312c"/>
+            </symbol>
+            <symbol id="ev-paw" viewBox="0 0 24 24">
+              <g fill="#8c312c">
+                <ellipse cx="12" cy="15.5" rx="4" ry="3.2"/>
+                <circle cx="6.5" cy="11" r="1.5"/><circle cx="10" cy="8.5" r="1.5"/>
+                <circle cx="14" cy="8.5" r="1.5"/><circle cx="17.5" cy="11" r="1.5"/>
+              </g>
+            </symbol>
+            <symbol id="ev-tape" viewBox="0 0 24 24">
+              <path d="M3 15l4.5-4.5L11 14l4.5-4.5L20 14" fill="none" stroke="#d9b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </symbol>
+            <symbol id="ev-badge" viewBox="0 0 24 24">
+              <path d="M12 3.5l6.5 2.2v5c0 4.3-3 7.6-6.5 9.8-3.5-2.2-6.5-5.5-6.5-9.8v-5z" fill="#3f6070" stroke="#efe3c8" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M12 8.5v5M9.5 11h5" stroke="#efe3c8" stroke-width="1.2"/>
+            </symbol>
+            <symbol id="ev-radio" viewBox="0 0 24 24">
+              <path d="M12 21V11" stroke="#efe3c8" stroke-width="1.6"/>
+              <circle cx="12" cy="9" r="2" fill="#5f8ea6" stroke="#efe3c8" stroke-width="1"/>
+              <path d="M7 5.5a7 7 0 0 0 0 7M17 5.5a7 7 0 0 1 0 7" fill="none" stroke="#5f8ea6" stroke-width="1.6" stroke-linecap="round"/>
+            </symbol>
+            <symbol id="ev-door" viewBox="0 0 24 24">
+              <path d="M6 4h8v16H6z" fill="#2a3436" stroke="#efe3c8" stroke-width="1.2"/>
+              <path d="M14 4l4 2v14l-4-2z" fill="#39514f" stroke="#efe3c8" stroke-width="1.1"/>
+              <circle cx="15" cy="12" r=".9" fill="#d9b44a"/>
+            </symbol>
+            <symbol id="ev-bed" viewBox="0 0 24 24">
+              <rect x="3" y="13" width="18" height="6" rx="1.2" fill="#2f4a3a" stroke="#efe3c8" stroke-width="1"/>
+              <circle cx="8" cy="10.5" r="2" fill="#efe3c8"/>
+              <circle cx="15" cy="10.5" r="2" fill="#efe3c8"/>
+              <path d="M3 13v7M21 13v7" stroke="#efe3c8" stroke-width="1.2"/>
+            </symbol>
+            <symbol id="ev-jeep" viewBox="0 0 24 24">
+              <path d="M4 16l2-5h11l3 5v2H4z" fill="#39514f" stroke="#efe3c8" stroke-width="1.1" stroke-linejoin="round"/>
+              <circle cx="8" cy="18.2" r="1.7" fill="#1e2b2d" stroke="#efe3c8" stroke-width=".8"/>
+              <circle cx="16" cy="18.2" r="1.7" fill="#1e2b2d" stroke="#efe3c8" stroke-width=".8"/>
+              <path d="M8 11v3M15 11v3" stroke="#efe3c8" stroke-width=".8" opacity=".7"/>
+            </symbol>
+            <symbol id="ev-coin" viewBox="0 0 24 24">
+              <path d="M8 4.5c1.7 2.2 2.7 3.7 2.7 5a2.7 2.7 0 1 1-5.4 0c0-1.3 1-2.8 2.7-5z" fill="#8c312c"/>
+              <circle cx="16.5" cy="15" r="3.2" fill="#d9b44a" stroke="#efe3c8" stroke-width=".9"/>
+              <circle cx="16.5" cy="15" r="1.4" fill="none" stroke="#8a7350" stroke-width=".8"/>
+            </symbol>
+            <symbol id="ev-soles" viewBox="0 0 24 24">
+              <path d="M9 4.5c1.4 0 2 1.4 2 3.8 0 2-.4 3-.4 4.8 0 1.8-.7 3-1.8 3s-1.8-1.2-1.8-3c0-1.8.2-2.8.2-4.8 0-2.4.4-3.8 1.8-3.8z" fill="none" stroke="#cfd8d4" stroke-width="1.3"/>
+              <path d="M15 12l2 2 4-4" fill="none" stroke="#8fbf9f" stroke-width="2" stroke-linecap="round"/>
+            </symbol>
+            <symbol id="ev-pool" viewBox="0 0 24 24">
+              <path d="M4 15c0-2.2 2.2-4 5-4 2.4 0 3 1 5 1 2.6 0 4.5 1.4 4.5 3.4 0 2.6-2.6 4.1-6.2 4.1C7.8 19.5 4 18 4 15z" fill="#6e2420" stroke="#b4544a" stroke-width="1"/>
+            </symbol>
+            <symbol id="ev-marker" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="6" fill="#d9b44a" stroke="#f5e3a6" stroke-width="1.2"/>
+            </symbol>
+          </defs>
+
+          <rect width="1100" height="700" fill="#1a2426"/>
+          <rect width="1100" height="700" fill="url(#grid)" opacity="0.75"/>
+
+          <rect x="36" y="0" width="150" height="700" fill="#243235"/>
+          <line x1="111" y1="0" x2="111" y2="700" stroke="#5b6d6b" stroke-width="1" stroke-dasharray="18 16"/>
+          <text x="111" y="690" class="map-road-label" text-anchor="middle">BUNDY AVE</text>
+
+          <rect x="186" y="0" width="56" height="700" fill="#3a4b4d"/>
+          <line x1="186" y1="0" x2="186" y2="700" stroke="#667b79" stroke-width="1"/>
+          <line x1="242" y1="0" x2="242" y2="700" stroke="#667b79" stroke-width="1"/>
+          <g stroke="#4c5f5e" stroke-width="1" opacity="0.5">
+            <line x1="186" y1="90" x2="242" y2="90"/><line x1="186" y1="210" x2="242" y2="210"/>
+            <line x1="186" y1="330" x2="242" y2="330"/><line x1="186" y1="450" x2="242" y2="450"/>
+            <line x1="186" y1="570" x2="242" y2="570"/>
+          </g>
+
+          <g opacity="0.9">
+            <line x1="226" y1="252" x2="226" y2="196" stroke="#5f7470" stroke-width="3"/>
+            <path d="M226 196 q0 -10 14 -10 l6 0" fill="none" stroke="#5f7470" stroke-width="2.5"/>
+            <ellipse cx="248" cy="184" rx="7" ry="4" fill="#d9e4c8" opacity="0.8"/>
+            <polygon points="248,186 212,250 296,250" fill="#d9b44a" opacity="0.06"/>
+          </g>
+
+          <rect x="0" y="624" width="1100" height="76" fill="#243235"/>
+          <line x1="0" y1="624" x2="1100" y2="624" stroke="#667b79" stroke-width="1"/>
+          <text x="28" y="670" class="map-road-label">DOROTHY ST</text>
+
+          <rect x="952" y="0" width="112" height="700" fill="#243235"/>
+          <line x1="1008" y1="0" x2="1008" y2="700" stroke="#5b6d6b" stroke-width="1" stroke-dasharray="18 16"/>
+          <text x="1008" y="690" class="map-road-label" text-anchor="middle">REAR ALLEY</text>
+
+          <path d="M242 246 H900 V612 H242 Z" fill="#202c2e" stroke="#4f6363" stroke-width="1.2"/>
+          <path d="M242 246 H900 V612 H242 Z" fill="url(#grass)" opacity="0.5"/>
+
+          <g stroke="#4f6f57" stroke-width="0.9" fill="none" opacity="0.35">
+            <path d="M260 302 Q370 294 478 302"/>
+            <path d="M674 302 Q786 294 888 302"/>
+            <path d="M260 318 Q370 310 478 318"/>
+            <path d="M674 318 Q786 310 888 318"/>
+            <path d="M300 386 Q560 382 828 386"/>
+          </g>
+
+          <path d="M242 330 H900 V382 H242 Z" fill="#425654" opacity="0.72"/>
+          <path d="M242 330 H900 V382 H242 Z" fill="url(#tiles)"/>
+          <path d="M242 330 H900" stroke="#829895" stroke-width="1" stroke-dasharray="3 8" opacity="0.6"/>
+          <path d="M242 382 H900" stroke="#829895" stroke-width="1" stroke-dasharray="3 8" opacity="0.6"/>
+          <text x="565" y="360" class="map-label" text-anchor="middle">FRONT WALKWAY</text>
+
+          <rect x="828" y="382" width="76" height="230" fill="#3a4b4d" stroke="#54686a" stroke-width="0.8"/>
+          <rect x="828" y="382" width="76" height="230" fill="url(#pave)" opacity="0.5"/>
+
+          <path d="M300 390 H828 V606 H300 Z" fill="#2b3a3c" stroke="#5a6f6e" stroke-width="1.2"/>
+          <path d="M300 390 H828 V606 H300 Z" fill="url(#hatch)" opacity="0.18"/>
+          <g stroke="#5a6f6e" stroke-width="0.8" opacity="0.25">
+            <line x1="300" y1="470" x2="700" y2="470"/>
+            <line x1="470" y1="390" x2="470" y2="470"/>
+            <line x1="640" y1="470" x2="640" y2="606"/>
+          </g>
+          <rect x="560" y="392" width="26" height="14" fill="#5b6f6d" stroke="#7c918d" stroke-width="0.8"/>
+          <rect x="700" y="392" width="26" height="14" fill="#9d8a52" stroke="#c9b47e" stroke-width="0.8" opacity="0.9"/>
+          <rect x="800" y="430" width="28" height="72" fill="#233336" stroke="#7c918d" stroke-width="0.9"/>
+          <rect x="756" y="456" width="44" height="28" rx="10" fill="#c9d4d0" opacity="0.7"/>
+          <path d="M766 470 H790" stroke="#7c918d" stroke-width="0.7" opacity="0.6"/>
+          <text x="330" y="565" class="map-building-label">875 S BUNDY</text>
+          <text x="724" y="594" class="map-small-label" text-anchor="end">GARAGE / REAR DRIVE</text>
+
+          <g fill="#3a4d4c" stroke="#7c918d" stroke-width="0.9">
+            <rect x="446" y="382" width="84" height="12"/>
+            <rect x="450" y="394" width="76" height="12"/>
+            <rect x="454" y="406" width="68" height="12"/>
+            <rect x="458" y="418" width="60" height="10"/>
+          </g>
+          <text x="488" y="405" class="map-small-label" text-anchor="middle">STEPS</text>
+          <path d="M470 428 v-9 a18 11 0 0 1 36 0 v9 Z" fill="#233336" stroke="#7c918d" stroke-width="1"/>
+          <text x="488" y="459" class="map-small-label" text-anchor="middle">DOOR</text>
+
+          <rect x="242" y="278" width="658" height="8" fill="url(#pickets)"/>
+          <path d="M242 282 H900" stroke="#8c9c8e" stroke-width="1.4"/>
+          <text x="255" y="272" class="map-small-label">NORTH FENCE</text>
+
+          <path d="M480 252 Q556 228 664 256 L672 320 L480 320 Z" fill="#2d4338" stroke="#6f8a76" stroke-width="1" opacity="0.9"/>
+          <g fill="#2f4a3a" stroke="#4f6f57" stroke-width="0.7" opacity="0.92">
+            <ellipse cx="500" cy="292" rx="20" ry="12"/>
+            <ellipse cx="532" cy="276" rx="15" ry="10"/>
+            <ellipse cx="656" cy="286" rx="17" ry="11"/>
+            <ellipse cx="632" cy="304" rx="13" ry="9"/>
+            <ellipse cx="506" cy="310" rx="17" ry="10"/>
+            <ellipse cx="644" cy="280" rx="12" ry="8"/>
+          </g>
+          <ellipse cx="636" cy="300" rx="17" ry="12" fill="#35523f" stroke="#6f8a76" stroke-width="0.8" opacity="0.95"/>
+          <g stroke="#5f7a96" stroke-width="1" opacity="0.85">
+            <line x1="598" y1="266" x2="598" y2="254"/><circle cx="598" cy="252" r="3.5" fill="#5f7a96" stroke="none"/>
+            <line x1="618" y1="260" x2="618" y2="248"/><circle cx="618" cy="246" r="3.5" fill="#5f7a96" stroke="none"/>
+            <line x1="662" y1="272" x2="662" y2="260"/><circle cx="662" cy="258" r="3.5" fill="#5f7a96" stroke="none"/>
+          </g>
+          <text x="568" y="314" class="map-small-label" text-anchor="middle">N GARDEN</text>
+
+          <rect x="238" y="314" width="20" height="6" fill="#8a7550"/>
+          <rect x="238" y="380" width="20" height="6" fill="#8a7550"/>
+          <rect x="242" y="318" width="12" height="64" fill="#b8a16a" opacity="0.9"/>
+          <text x="248" y="310" class="map-small-label" text-anchor="middle">GATE</text>
+          <rect x="262" y="294" width="12" height="17" rx="2" fill="#39514f" stroke="#93a8a2" stroke-width="0.8"/>
+          <circle cx="268" cy="299" r="1.8" fill="#d9b44a"/>
+          <text x="268" y="290" class="map-tape-label" text-anchor="middle">CALL BOX</text>
+
+          <rect x="892" y="318" width="12" height="64" fill="#b8a16a" opacity="0.9"/>
+          <g stroke="#8a7550" stroke-width="1">
+            <line x1="893" y1="331" x2="903" y2="331"/>
+            <line x1="893" y1="343" x2="903" y2="343"/>
+            <line x1="893" y1="355" x2="903" y2="355"/>
+            <line x1="893" y1="367" x2="903" y2="367"/>
+            <line x1="893" y1="379" x2="903" y2="379"/>
+          </g>
+          <circle cx="898" cy="322" r="2.2" fill="#7c2a26" opacity="0.85"/>
+          <circle cx="898" cy="376" r="2.2" fill="#7c2a26" opacity="0.85"/>
+          <text x="898" y="310" class="map-small-label" text-anchor="middle">REAR GATE</text>
+
+          <path d="M246 300 H320" stroke="#d9b44a" stroke-width="3" stroke-dasharray="10 5"/>
+          <text x="330" y="296" class="map-tape-label">TAPE</text>
+
+          <rect x="336" y="436" width="8" height="48" fill="#4a4238" stroke="#5f5044" stroke-width="0.6"/>
+          <ellipse cx="340" cy="420" rx="52" ry="40" fill="#24382c" opacity="0.7"/>
+          <ellipse cx="322" cy="402" rx="38" ry="30" fill="#2d4635" opacity="0.75"/>
+          <ellipse cx="362" cy="402" rx="36" ry="28" fill="#2d4635" opacity="0.75"/>
+          <ellipse cx="340" cy="386" rx="30" ry="22" fill="#35523f" opacity="0.8"/>
+          <ellipse cx="350" cy="366" rx="46" ry="20" fill="#35523f" opacity="0.45"/>
+          <ellipse cx="358" cy="350" rx="54" ry="14" fill="#3f5f4a" opacity="0.3"/>
+          <ellipse cx="334" cy="438" rx="34" ry="12" fill="#24382c" opacity="0.5"/>
+          <text x="340" y="505" class="map-small-label" text-anchor="middle">TREE</text>
+
+          <rect x="812" y="444" width="60" height="32" rx="6" fill="#39514f" stroke="#93a8a2" stroke-width="1"/>
+          <rect x="820" y="432" width="32" height="16" rx="4" fill="#2c4042" stroke="#93a8a2" stroke-width="1"/>
+          <circle cx="824" cy="478" r="7" fill="#1e2b2d" stroke="#5f7470" stroke-width="1"/>
+          <circle cx="860" cy="478" r="7" fill="#1e2b2d" stroke="#5f7470" stroke-width="1"/>
+          <line x1="874" y1="448" x2="884" y2="453" stroke="#d9b44a" stroke-width="1.6"/>
+          <text x="837" y="516" class="map-small-label" text-anchor="middle">JEEP</text>
+
+          <g class="compass" transform="translate(1040,44)">
+            <path d="M0 -22 L8 12 L0 5 L-8 12 Z" fill="#d9b44a"/>
+            <text x="0" y="30" class="map-small-label" text-anchor="middle">N</text>
+          </g>
+
+          <g id="placeLayer"></g>
+          <g id="evidenceLayer"></g>
+          <g id="actorLayer"></g>
+        </svg>
+        <canvas id="game" aria-hidden="true"></canvas>
+        <div class="map-foot">
+          <span>WASD / 方向键走动 · E 调查 · 1–6 动作 · 图标为示意外形；墙线、距离、角度与植物位置均为示意。</span>
+          <span>两名死者相距约 4 英尺 10 英寸（S6）；编号是模拟标记，不是 exhibit 编号。</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="shift">
+        <div class="shift-top">
+          <span class="panel-kicker">YOUR SHIFT</span>
+          <span id="placeName" class="place-name">前门与警戒带</span>
+        </div>
+        <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+        <div class="shift-meta">
+          <span id="timeLeft">剩余 2 小时 45 分</span>
+          <span id="stepCount">0 次动作</span>
+        </div>
+        <p id="placeDesc" class="place-desc"></p>
+        <div class="hint-bar" id="hintBar">
+          <div class="pipeline" id="pipeline" aria-hidden="true"></div>
+          <p id="hintText" class="hint-text">下一步：在「① 这里能看到」里选一件物证。</p>
+        </div>
+      </section>
+
+      <nav class="tabs" aria-label="面板">
+        <button type="button" data-tab="scene" class="on">现场</button>
+        <button type="button" data-tab="evidence">证据 <span id="evCount">0</span></button>
+        <button type="button" data-tab="claims">推断</button>
+        <button type="button" data-tab="sources">来源</button>
+      </nav>
+
+      <section id="tab-scene" class="tab-panel">
+        <div class="section-title">① 附近物证 — 走近黄点，按 E 调查</div>
+        <div id="visible" class="visible-list"></div>
+
+        <div class="section-title">② 动作 — 观察 → 比例尺 → 拍照 → 封存</div>
+        <div id="actions" class="actions"></div>
+
+        <button id="endBtn" class="end-btn" type="button">结束班次 · 生成记录报告</button>
+      </section>
+
+      <section id="tab-evidence" class="tab-panel hidden">
+        <div class="section-title">记录清单</div>
+        <p class="tiny">灰色条目不在当前视野；点击可查看说明。只有在你所在位置才能观察、拍照或采集。</p>
+        <div id="evidenceList" class="evidence-list"></div>
+      </section>
+
+      <section id="tab-claims" class="tab-panel hidden">
+        <div class="section-title">你愿意写进报告的推断</div>
+        <p class="tiny">选择后，系统只检查“你的记录是否包含支持它的痕迹”。它不判断历史罪责。</p>
+        <div id="claimList" class="claim-list"></div>
+      </section>
+
+      <section id="tab-sources" class="tab-panel hidden">
+        <div class="section-title">来源</div>
+        <p class="tiny">每条现场描述都带来源编号。S 编号对应下面的清单；文末有“证据 / 推断 / 虚构”说明。</p>
+        <div id="sourceList" class="source-list"></div>
+        <div class="section-title">标记规则</div>
+        <div class="tag-key">
+          <p><span class="tag evidenced">evidenced</span> 来自来源；括号内是编号。</p>
+          <p><span class="tag inferred">inferred</span> 由来源推理，说明推理方式。</p>
+          <p><span class="tag invented">invented</span> 没有来源，为模拟而设；说明为什么。</p>
+        </div>
+        <button class="ghost wide" id="tableBtn" type="button">打开完整“部件—标记—来源”表</button>
+      </section>
+
+      <section class="npc">
+        <div class="npc-head">
+          <span class="npc-dot"></span>
+          <strong>Reyes</strong>
+          <span class="tag invented">合成人物</span>
+          <span id="npcMode" class="npc-mode">offline</span>
+        </div>
+        <p class="npc-role">值班侦探。不是真实警员；台词是模拟，不是引语。</p>
+        <div id="npcSaid" class="npc-said" aria-live="polite">
+          <p class="npc-en">“The scene gives us traces, not a name.”</p>
+          <p class="npc-zh">“现场给我们的是痕迹，不是名字。”</p>
+        </div>
+        <form id="askForm" class="ask-form">
+          <label class="sr-only" for="askInput">问 Reyes 一个问题</label>
+          <input id="askInput" type="text" maxlength="500" placeholder="问 Reyes：后门代表什么？手套该怎么处理？" autocomplete="off">
+          <button type="submit" id="askBtn">问</button>
+        </form>
+        <div id="npcMeta" class="npc-meta">先点右上角「模型设置」填入你自己的 API key；key 只保存在本页内存，刷新后需重填。未填时使用离线 fallback。</div>
+      </section>
+    </aside>
+  </main>
+
+  <section class="log-panel">
+    <div class="panel-head">
+      <div>
+        <span class="panel-kicker">SCENE LOG</span>
+        <h2>你写下的记录</h2>
+      </div>
+      <div class="log-meta" id="logMeta">0 条</div>
+    </div>
+    <div id="log" class="log" aria-live="polite"></div>
+  </section>
+
+  <footer class="footer">
+    <span>875 S Bundy · 13 June 1994 · historical simulation</span>
+    <span>No graphic imagery · schematic not to scale · sources in the page</span>
+  </footer>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="modalTitle">标题</h2>
+      <button class="close" id="modalClose" type="button" aria-label="关闭">×</button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

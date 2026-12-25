@@ -43,3 +43,18 @@ projects/*/artifacts/**
 *.sqlite3
 *.db
 *.duckdb
+
+# Vite caches
+.vite/
+
+# Large source PDFs and other-course materials kept outside this repo
+508-coursework/vogue/
+508-coursework/资治通鉴.txt
+508-coursework/资治通鉴.epub
+DHG501_Final_Paper_Yiyang_Zhao.docx
+DHG501_Final_Paper_Yiyang_Zhao.pdf
+projects/mingshi_collocations/
+projects/triad_1960/
+
+# Duplicate archive of week-04/alexander-wang
+508-coursework/week-04/alexander-wang.zip

@@ -1,0 +1,297 @@
+% ============================================================================
+% DHG508 Final Design Paper & Post-Mortem
+% Lingnan University - Critical Digital History
+%
+% OVERLEAF SETUP:
+%   1. Upload the paper/ folder (or its zip) to Overleaf (New Project -> Upload Project)
+%   2. Menu (top left) -> Compiler -> XeLaTeX
+%   3. Click Recompile
+% ============================================================================
+
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{fontspec}
+\newcommand{\MainLatinFont}{Times New Roman}
+\newcommand{\FallbackLatinFont}{TeX Gyre Termes}
+\newcommand{\MainCJKFont}{Noto Serif CJK SC}
+\newcommand{\FallbackCJKFont}{FandolSong-Regular.otf}
+
+\IfFontExistsTF{\MainLatinFont}
+  {\setmainfont{\MainLatinFont}}
+  {\setmainfont{\FallbackLatinFont}}
+
+\usepackage{xeCJK}
+\IfFontExistsTF{\MainCJKFont}
+  {\setCJKmainfont{\MainCJKFont}}
+  {\IfFontExistsTF{Songti SC}
+    {\setCJKmainfont{Songti SC}}
+    {\IfFontExistsTF{SimSun}
+      {\setCJKmainfont{SimSun}}
+      {\setCJKmainfont{\FallbackCJKFont}}}}
+
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{csquotes}
+
+% Chicago Manual of Style 18th ed., Notes-Bibliography (BibLaTeX + Biber)
+\usepackage[notes, backend=biber, autolang=other, isbn=false]{biblatex-chicago}
+\addbibresource{references.bib}
+
+\renewcommand{\footnotesize}{\fontsize{10}{12}\selectfont}
+\usepackage[hidelinks]{hyperref}
+
+\title{\textbf{Xiao Ke: A Game Companion on Your Own Computer}\\[0.3em]
+\large Design, Boundaries, and a Post-Mortem}
+\author{Yiyang Zhao\\Lingnan University $\cdot$ DHG508 Critical Digital History}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Xiao Ke is not trying to be a more convincing human. She is a game companion on
+the player's own computer: local speech recognition, a streaming voice, a motion
+language that composes whole-body actions, one shared game window, and a mouse
+she can use after a click of consent. This paper asks what keeps such a companion
+inspectable, refusable, and easy to stop. My sources are the code, docs, and
+checks, read through Weizenbaum, Agre, and Bender et al. Trust here grows from
+written rules and an honest gap between model decisions and code guards.
+\end{abstract}
+
+\setstretch{1.0}
+
+\section{Historical Question and Medium}
+
+In 1966 Weizenbaum's ELIZA replied to typed lines with keyword rules. It
+understood almost nothing, yet people supplied the meaning. Weizenbaum's test was
+sharper: understanding means drawing valid conclusions from what you have been
+told, and ELIZA drops most of that.\autocite[42--43]{weizenbaum1966eliza}
+
+The trick now has a face and hands. Xiao Ke runs on the player's computer. A
+microphone feeds a local recognizer; a model writes back line by line; the page
+speaks in one of three voices; a 3D body performs what the lines describe. She
+can watch a shared game window, wait for a level to end, open a page, or move the
+mouse after a click of consent.
+
+The question is not whether a machine can chat. It is what we want from one that
+sees us and acts for us, and which limits it keeps.
+
+Xiao Ke sits beside a player. She speaks briefly, dances, has her own sense of
+propriety, and refuses a rude request in one calm line. She does not pretend to
+be a person.
+
+An essay can describe delay and friction. Only a live piece lets you feel them:
+she says ``let me take a look'' before a picture arrives, and stops when your
+hand touches the mouse.
+
+The medium is part of the argument. No animation clips sit in the repository.
+The model writes a motion language and the body solves it:
+\texttt{\{"right":\{"fingers":"V","at":"cheek"\},}\allowbreak{}\texttt{"face":"smile, wink"\}}
+puts a V at her cheek with a smile and a wink. Her movements stay readable.
+
+\section{Sources and Scholarly Conversation}
+
+The materials are the project's own records: \texttt{xiaoke-v0.3-source} (Go
+\texttt{cmd/} and \texttt{internal/}, TypeScript \texttt{page/}, \texttt{body/}),
+the docs (\texttt{README.md}, \texttt{guide.md}, \texttt{how-it-works.md},
+\texttt{her-mind.md}, \texttt{what-she-sees-and-does.md}, \texttt{AGENTS.md}),
+data and config (\texttt{body/data/score.json}, \texttt{skills.json},
+\texttt{pieces/}, \texttt{internal/provider/models.json}), and \texttt{checks/}
+with the release files. They keep changing and replies vary, so I treat them as
+dated sources and tie each claim to a file. The holes are in the docs too: no
+long user study, and \texttt{guide.md} section 22 separates what was tried from
+what was only checked.
+
+Weizenbaum is the obvious reference. Xiao Ke inherits the ELIZA loop and adds a
+face, voice, body, and tools. That strengthens the impression. The design does
+not deny it; it puts the gap where the player can see it. The page tells the
+player plainly that frames may go to an AI service, she is told not to describe
+what she has not seen, and text inside images and pages is marked as content,
+not instruction.\autocite[42--43]{weizenbaum1966eliza}
+
+Agre separates surveillance from capture, where activity is reorganised so a
+computer can track it.\autocite[743--750]{agre1994surveillance} Xiao Ke's grammar
+is small on purpose: one frame a second from a shared window, a camera frame
+attached to an utterance, a call deciding whether to look, one mouse gesture.
+Those are not a picture of a person; they are all she can notice. Agre warns
+that a grammar can pass as discovered rather than invented.\autocite[747]{agre1994surveillance}
+A companion with eyes and hands should say what they do. So image rules sit in
+the docs and in the page text the player reads, and a mouse click needs a button
+on a consent card, not a spoken word from the model.
+
+Bender et al.\ argue that large language models manipulate linguistic form rather
+than understand.\autocite[610]{bender2021parrots} People impute meaning where
+there is none.\autocite[611]{bender2021parrots} Systems built to mimic people
+carry real risk.\autocite[619]{bender2021parrots} Xiao Ke's lines, motion, and
+learned actions are generated form. The answer is not to pretend the form is
+empty: the vocabulary is readable, speech and action are logged differently, the
+chat is never written to disk, and a new window starts fresh.
+
+Together the three works name three layers of one problem: conversation that
+seems to understand, a life that can be captured, and a voice that sounds
+personal. Xiao Ke adds what the older critiques did not face directly: she can
+act for you. My contribution is not a stronger model but a way of holding the
+pieces together. The model decides, the code makes things convenient, and four
+things stay under a guardrail: money, consent, privacy, and stopping.
+
+\section{Architecture and Boundaries}
+
+Xiao Ke is three pieces. A Go program (\texttt{cmd/xiaoke}, \texttt{internal/})
+handles recognition, model calls, keys, spending, and the mouse. A TypeScript
+page (\texttt{page/src}) draws the interface, runs the microphone, plays sound,
+shares a window, and renders the stage or room. Body (\texttt{body/src}) turns a
+line into motion.
+
+The program serves only \texttt{127.0.0.1}; the launch link carries a one-time
+token, and the server checks Host, Origin, and Cookie. Page and program speak
+over a WebSocket, with message types generated from \texttt{internal/wire}.
+
+A round (\texttt{how-it-works.md}): 40\,ms audio slices enter; X-ASR on
+sherpa-onnx transcribes locally at pauses around 250\,ms, with Silero VAD for
+auto-listen. Plain text goes to a fast model while a second model decides whether
+the task needs more, such as the game window; if so, the draft is dropped and a
+vision model answers. Reply lines arrive one by one: plain lines are spoken,
+lines starting with \texttt{\{} go to the body. Speech is synthesised sentence by
+sentence, at most one ahead.
+
+The body has no clips. A vocabulary of 22 hand shapes, 32 hand places, 19
+expressions, 36 body moves and more (\texttt{body/data/score.json}) feeds a line
+through six steps: language, timing, posture and limbs, weight and balance, the
+VRM model, then the screen. She can lose balance and get up, reports her pose in
+words (``right hand at cheek, V sign'') so ``a bit higher'' lands, and knows what
+she wears. Model names live in \texttt{internal/provider/models.json} under
+\texttt{places}, never in code.
+
+Before any paid request, \texttt{internal/spend} reserves its worst-case cost.
+The default ceiling is one dollar an hour, adjustable from 0.1 to 20; at 80
+percent the player is warned, above it she drops to a cheaper model or stops. The
+key stays in the system keychain and appears in no page, log, or recording.
+
+Pictures follow written rules. The shared window uses the browser picker; the
+full screen and her own page are not offered. About one frame a second goes to
+the program, which compares locally offline at no cost. Images leave the computer
+only for a question that needs a look, a request to act, a request to watch, or a
+change in chatty mode (\texttt{what-she-sees-and-does.md}). The camera is off
+until the player turns it on, then sends one frame at start and one per utterance;
+frames and voice are never stored.
+
+The mouse is the sharpest edge. She must have looked first. Before click, drag,
+typing, or key press, three checks run: the text at the spot, the system's name
+for the control, and a small crop judged by the attention model for words like
+payment, password, delete, or send. Any failure cancels the step; after each step
+the screen is compared again. Moving the mouse, pressing a key, or saying stop
+ends it. Money, passwords, deletion, and sending are refused, with a note on
+where to do it yourself. One approval covers one task in one round, up to eight
+steps and fifteen tool calls; only a card button counts, not a spoken ``okay''.
+She touches only the shared window.
+
+Other limits keep this honest. Waits cap at three, screen waits at fifteen
+minutes and time-only waits at two hours. Pages open only at public https
+addresses, with confirmation unless the full site was named. Action learning is
+off by default, capped at four rounds, fifty cents, and three minutes. Offline,
+WebLLM with Qwen2.5-0.5B-Instruct handles text chat only in the browser: no
+screens, camera, mouse, pages, new actions, or speech, just fixed fallbacks. Mac
+packages for Intel and Apple silicon are ready; Windows and Linux build but need
+libraries in \texttt{bin/libraries}. The avatar, Po Jian by A-Tong, is not
+redistributed and its licence bars commercial use; it downloads on first run.
+Figure~\ref{fig:schematic} summarises the pieces and the guards.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\textwidth]{schematic.png}
+  \caption{Xiao Ke v0.3: architecture and boundaries (local program, page and body;
+  remote model services; four guardrails).}
+  \label{fig:schematic}
+\end{figure}
+
+\section{Evidence Table}
+
+The table is generated: claims go into \texttt{evidence.csv} with columns
+\texttt{claim, evidence, locator, level, limit}, and
+\texttt{paper/make\_evidence\_table.py} writes \texttt{evidence-table.tex}.
+Levels are 据 (documented), 推断 (inferred), and 设 (design choice).
+Table~\ref{tab:evidence} gives representative rows.
+
+\begin{table}[H]
+  \centering
+  \fontsize{9}{10.5}\selectfont
+  \renewcommand{\arraystretch}{1.05}
+  \input{evidence-table.tex}
+  \caption{Claims and design elements with sources, locators, evidence levels
+  (据 documented, 推断 inferred, 设 design choice), and limits.}
+  \label{tab:evidence}
+\end{table}
+
+\section{Verification and Playtesting}
+
+Most checks need no key and spend nothing. \texttt{npm run check} covers types,
+folder order, and formatting; \texttt{go vet ./...} covers the program.
+\texttt{npm test} runs 23 test files, 22 for the body and one for the page, on
+motion reading, balance, props, rooms, posture, rehearsing, and the safety
+shorts. \texttt{go test ./...} covers 27 packages and 70 test files: consent, the
+three checks, stopping, spending, keychain, and wire messages.
+
+The browser layer runs \texttt{node checks/page.mjs <frames-dir> <part>} across
+14 parts (start, talk, play, camera, mouse, stops, limit and seven more) with local stand-ins for paid services.
+\texttt{checks/hand.mjs} confirms the room's mouse cannot touch her.
+\texttt{guide.md} section 22 lists what was tried: real chat with a key,
+recognition, speech, motion, and one shared macOS chess game (program on a PC,
+browser on a Mac). Not yet tried: the program directly on a Mac, capped keys,
+mouse actions in a real game, a real camera, strong-model action learning,
+OpenRouter sign-in, and an Intel Mac.
+
+External testing is still missing for this version. Two testers should use it and
+report whether they find pause and ``stop watching'', know that touching the mouse
+stops her, and understand the page text about images. Each fix becomes a
+regression check in \texttt{docs/user-feedback.md}. Tests cannot show that she
+understands or that companionship helps. They can show that the right things get
+blocked.
+
+\section{Post-Mortem}
+
+What worked. Local recognition, a loopback-only server, and a keychain key make
+privacy more than a promise. Models sit in a config file, so swapping one costs
+no code. The motion language paid off: unrecorded gestures can be composed, and
+the body knows whether it is standing. Reserving money per request makes it easy
+to leave her on. Good docs and readable checks keep small changes local.
+
+What did not go smoothly. Consent narrowed to one task, one window, one round;
+new typing asks again. ``Hints only, no direct answers'' began as a worry in a
+prompt and became a picture instruction. Image rules went through several
+versions, and changing them means changing the player-facing text in the same
+edit. Remaining problems: without headphones, game voices can be taken for the
+player; Chinese sometimes comes out as pinyin-like English letters; leaving
+chatty mode cannot recall a frame in flight; on a busy computer stop can take a
+second; after a hard fall her body may shake briefly; system proxies work only at
+the OS level, and PAC scripts or password-protected proxies are not read. She
+cannot walk up to an object, sit on a chair, climb, stand on her hands, or
+somersault.
+
+What changed in my thinking. For a while I watched to see whether she seemed more human. Then I started caring more about where she could be misunderstood. That is
+why the page says plainly when frames go to an AI service, why a consent card
+needs a click, and why she stops mid-sentence. She can be funny and likeable, but
+must not decide for the player, look secretly, or spend freely.
+
+What remains out of reach, and the AI tools used. Only the Mac is properly
+prepared; mouse actions in a real game, a real camera, and strong-model action
+learning stay on the checked-but-not-tried list. Chat is not saved; closing the
+window leaves settings, daily spending, and learned actions. AI assistants
+following \texttt{AGENTS.md} helped plan and review code. Models: DeepSeek V4.1
+Flash, Gemini 3.5 Flash Lite and 3.8 Flash; Jev 1.16 for yes/no judgment;
+Qwen2.5-0.5B-Instruct offline; X-ASR for listening; MAI Voice 2.1 Flash, Qwen3
+TTS, and StepAudio 3 for speech; Cua Driver for the mouse. I checked the claims,
+locators, and final wording.
+
+To close: Xiao Ke is not meant to be a more human thing. She is closer to a
+companion who sits nearby, listens, answers, does small things, stops when
+refused, and can say what she has and has not seen. Getting the boundaries right
+matters more.
+
+\printbibliography[title={References}]
+
+\end{document}

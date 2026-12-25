@@ -108,7 +108,10 @@
   .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
   .gallery figure{margin:0;background:#fbf5e6;border:1px solid var(--gold);padding:8px;scroll-margin-top:18px;
                   box-shadow:0 1px 0 #fff inset, 0 1px 3px rgba(60,40,20,.12)}
-  .gallery img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#e9dcc0;border:1px solid #e2d2a8}
+  .gallery img{display:block;width:100%;height:auto;background:#e9dcc0;border:1px solid #e2d2a8}
+  .shot-wrap{position:relative;display:block}
+  .shot-wrap .hl{position:absolute;background:rgba(214,171,60,.30);border-bottom:2px solid #a8842a;
+                 border-radius:2px;pointer-events:none;mix-blend-mode:multiply}
   .gallery figcaption{font-size:11.5px;color:var(--soft);margin-top:7px;line-height:1.5;text-align:center;font-style:italic}
   .gallery figure:target{border-color:var(--wine);box-shadow:0 0 0 2px var(--wine-soft)}
 
@@ -267,11 +270,12 @@ async function ask(){
   const imgs = data.images || [];
   $('gallery').innerHTML = imgs.length ? `
     <h3 class="gal-title">参考页面 · 扫描图</h3>
-    <p class="gal-sub">回答依据的扫描页（共 ${imgs.length} 页）——点图可看原图；点回答里的编号可跳到对应页。</p>
+    <p class="gal-sub">回答依据的扫描页（共 ${imgs.length} 页）——<strong>带下划线</strong>处就是该项在报上出现的位置；点图可看原图，点回答里的编号可跳到对应页。</p>
     <div class="gallery">${imgs.map(im => `
       <figure id="img-${im.issue}-${im.page}">
-        <a href="${im.url}" target="_blank" rel="noopener">
+        <a class="shot-wrap" href="${im.url}" target="_blank" rel="noopener">
           <img loading="lazy" src="${im.url}" alt="scan ${im.page}" onerror="this.closest('figure').remove()">
+          ${(im.boxes || []).map(b => `<span class="hl" style="left:${(b.x*100).toFixed(2)}%;top:${(b.y*100).toFixed(2)}%;width:${(b.w*100).toFixed(2)}%;height:${(b.h*100).toFixed(2)}%"></span>`).join('')}
         </a>
         <figcaption>scan ${im.page} · ${im.issue}${im.printed ? ' · 印刷页 ' + escapeHtml(im.printed) : ''}</figcaption>
       </figure>`).join('')}</div>` : '';

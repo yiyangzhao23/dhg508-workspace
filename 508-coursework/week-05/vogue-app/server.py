@@ -72,6 +72,44 @@ def connect():
     return con
 
 
+TOKEN_CACHE = {}
+_HL_STOP = {"mrs", "mr", "miss", "ms", "the", "of", "and", "de", "la", "le", "dr", "sir",
+            "lady", "lord", "von", "van", "a", "an", "co", "inc", "and", "for", "new", "york"}
+
+
+def page_tokens(issue, page):
+    """The OCR word boxes for one scanned page (page-NNN.json), or []."""
+    key = (issue, page)
+    if key not in TOKEN_CACHE:
+        f = PAGES / str(issue) / f"page-{int(page):03d}.json"
+        toks = []
+        if f.is_file():
+            try:
+                toks = json.loads(f.read_text(encoding="utf-8")).get("tokens", [])
+            except (ValueError, OSError):
+                toks = []
+        TOKEN_CACHE[key] = toks
+    return TOKEN_CACHE[key]
+
+
+def find_boxes(issue, page, label, cap=6):
+    """Where the record's distinctive words sit on its page — for underlining the scan."""
+    if not (issue and page and label):
+        return []
+    words = {w for w in re.findall(r"[a-z][a-z'-]+", label.lower())
+             if len(w) >= 3 and w not in _HL_STOP}
+    if not words:
+        return []
+    out = []
+    for t in page_tokens(issue, page):
+        if t.get("t", "").lower() in words:
+            out.append({"x": round(t["x"], 4), "y": round(t["y"], 4),
+                        "w": round(t["w"], 4), "h": round(t["h"], 4)})
+            if len(out) >= cap:
+                break
+    return out
+
+
 def pg_detail(r):
     """A people row's detail, with the inferred gender marked as inferred."""
     role = (r["role_raw"] or "").strip()
@@ -150,6 +188,8 @@ def retrieve(con, question, per_term=8, sample=40):
             "source": r["source"] or "", "issue": r["issue"], "page": page, "printed": r["printed_label"],
             # the scanned page image, served by this server at /pages/<issue>/page-NNN.jpg
             "image": f"/pages/{r['issue']}/page-{page:03d}.jpg" if r["issue"] and page else "",
+            # where this record's words sit on that scan (fractions of width/height)
+            "boxes": find_boxes(r["issue"], page, label),
         })
 
     def q(sql, params):
@@ -203,13 +243,23 @@ def retrieve(con, question, per_term=8, sample=40):
 
 
 def page_images(records, limit=12):
-    """The scanned pages behind the records, de-duplicated, in relevance order."""
-    seen, out = set(), []
+    """The scanned pages behind the records (de-duplicated), each with its highlight boxes."""
+    out, index = [], {}
     for r in records:
-        key = (r.get("issue"), r.get("page"))
-        if key[0] and key[1] and key not in seen and r.get("image"):
-            seen.add(key)
-            out.append({"url": r["image"], "issue": r["issue"], "page": r["page"], "printed": r.get("printed") or ""})
+        issue, page = r.get("issue"), r.get("page")
+        if not (issue and page and r.get("image")):
+            continue
+        key = (issue, page)
+        if key not in index:
+            index[key] = len(out)
+            out.append({"url": r["image"], "issue": issue, "page": page,
+                        "printed": r.get("printed") or "", "boxes": []})
+        image = out[index[key]]
+        for b in r.get("boxes", []):
+            if b not in image["boxes"]:
+                image["boxes"].append(b)
+    for image in out:
+        image["boxes"] = image["boxes"][:24]
     return out[:limit]
 
 

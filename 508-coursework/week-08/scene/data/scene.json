@@ -1,0 +1,1191 @@
+{
+  "meta": {
+    "title": "875 S Bundy · 13 June 1994",
+    "subtitle": "现场记录模拟 / A scene-recording simulation",
+    "start": "01:30",
+    "end": "04:15",
+    "place": "875 South Bundy Drive, Brentwood, Los Angeles",
+    "warning": "Historical simulation. Two real people were murdered. This page contains no graphic imagery and no body outlines. The plan is a schematic, not a scale drawing.",
+    "map_note": "平面图据 1995 年庭审证词与现场照片重绘；墙体、距离与角度均为示意，不按比例。",
+    "lesson": "犯罪现场不是故事，而是一组痕迹加上一串选择。电影给你全知视角；模拟只给你一个位置、一支手电和做记录的责任。",
+    "why_not_film": "电影可以把镜头放在任何地方，把几小时压成几分钟，把结论直接交给观众。这个模拟不让你看见全部：你只能站在一个位置，选择拍什么、量什么、装什么、留下什么。你做的记录会成为后来者能使用的证据，也可能成为辩方攻击的缺口。只有在现场里走过、选过，才会明白：本案争的不只是血是谁的，更是痕迹如何被保存、解释和怀疑。"
+  },
+  "settings": {
+    "start_minutes": 90,
+    "end_minutes": 255,
+    "move_minutes": 4,
+    "safe_move_extra": 2,
+    "observe_minutes": 3,
+    "photograph_minutes": 4,
+    "mark_minutes": 2,
+    "collect_minutes": 6,
+    "measure_minutes": 3,
+    "ask_minutes": 3,
+    "claim_minutes": 2,
+    "npc_start": "garden",
+    "player_start": "front_gate"
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "short": "Court TV / CNN timeline",
+      "title": "O.J. Simpson trial: Night of the murders timeline",
+      "url": "https://www.cnn.com/2007/US/law/12/11/court.archive.simpson14/index.html",
+      "kind": "news chronology based on trial testimony",
+      "used_for": "6:30 p.m.–12:10 a.m. timeline; dog barking; limousine; discovery",
+      "reliability": "secondary, trial-derived; times are approximate"
+    },
+    {
+      "id": "S2",
+      "short": "Riske testimony, 28 Oct 1996",
+      "title": "Robert Riske, direct examination, civil trial (28 October 1996)",
+      "url": "http://walraven.org/simpson/oct28-96.html",
+      "kind": "verbatim trial transcript",
+      "used_for": "first officer's account; body positions; glove, cap, envelope; front door; children; 14 officers; media scanners; rear gate blood",
+      "reliability": "primary; one witness's recollection, later cross-examined"
+    },
+    {
+      "id": "S3",
+      "short": "Rossi testimony, 14 Feb 1995",
+      "title": "Sgt. David Rossi, direct examination (14 February 1995)",
+      "url": "https://www.thesimpsonmatter.com/criminal/1995/feb/14/direct-examination-of-david-rossi-part-3/",
+      "kind": "verbatim trial transcript",
+      "used_for": "scene walk-through; dog paw prints; rear gate; bloody shoeprints; rear driveway blood and change; Jeep door ajar; scene tape",
+      "reliability": "primary; scene overview, not a measurement survey"
+    },
+    {
+      "id": "S4",
+      "short": "Lange testimony, 21 Feb 1995",
+      "title": "Det. Tom Lange, direct examination (21 February 1995)",
+      "url": "https://www.thesimpsonmatter.com/criminal/1995/feb/21/direct-examination-of-det-tom-lange-part-3/",
+      "kind": "verbatim trial transcript",
+      "used_for": "Nicole Brown Simpson's clean soles; body visibility; the prosecution's attack-order inference",
+      "reliability": "primary; interpretation is explicitly an inference"
+    },
+    {
+      "id": "S5",
+      "short": "LA Times, 14 June 1994",
+      "title": "O.J. Simpson's Ex-Wife Found Stabbed to Death",
+      "url": "https://www.latimes.com/local/la-me-oj-simpsons-exwife-found-stabbed-to-death-story.html",
+      "kind": "contemporaneous newspaper report",
+      "used_for": "discovery; bodies; children asleep inside; gated garden; no robbery/burglary evidence; initial police statements",
+      "reliability": "secondary; early reporting, some details later corrected"
+    },
+    {
+      "id": "S6",
+      "short": "LA Times, 23 Feb 1995",
+      "title": "In Sound Bite Duel, Lange Has Last Word",
+      "url": "https://www.latimes.com/archives/la-xpm-1995-02-23-mn-35287-story.html",
+      "kind": "trial reporting",
+      "used_for": "the bodies were 4 feet 10 inches apart; courtroom context",
+      "reliability": "secondary; a reported measurement from testimony"
+    },
+    {
+      "id": "S7",
+      "short": "US DOJ OIG, FBI labs report",
+      "title": "The FBI Laboratory: O.J. Simpson case (Section F)",
+      "url": "https://oig.justice.gov/sites/default/files/archive/special/9704a/07simpso.htm",
+      "kind": "official government report",
+      "used_for": "DNA results on the rear gate and socks; the EDTA/planting controversy; limits of the lab evidence",
+      "reliability": "official; describes contested forensic claims"
+    },
+    {
+      "id": "S8",
+      "short": "The Simpson Matter exhibits",
+      "title": "961 trial exhibits from the O.J. Simpson case",
+      "url": "https://www.thesimpsonmatter.com/exhibits",
+      "kind": "exhibit index",
+      "used_for": "exhibit descriptions: People's 48, 53, 54, 56, 77, 78, 81, 165; glove, cap, gate, walkway, diagram",
+      "reliability": "primary index; descriptions are catalogue text, not analysis"
+    },
+    {
+      "id": "S9",
+      "short": "LA Times, 30 Oct 1996",
+      "title": "Simpson Lawyers Use Crime Photo to Suggest Frame-Up",
+      "url": "https://www.latimes.com/archives/la-xpm-1996-10-30-me-59314-story.html",
+      "kind": "trial reporting",
+      "used_for": "dispute over how many blood marks were on the rear gate; changing photographs; officer testimony",
+      "reliability": "secondary; useful precisely because it records a conflict"
+    },
+    {
+      "id": "S10",
+      "short": "Spokesman-Review, 22 Feb 1995",
+      "title": "Nicole Died First, Officer Testifies",
+      "url": "https://www.spokesman.com/stories/1995/feb/22/nicole-died-first-officer-testifies-prosecution/",
+      "kind": "trial reporting",
+      "used_for": "Lange's clean-feet inference; Goldman's bloodied soles; attack-order theory",
+      "reliability": "secondary; reports a prosecution theory"
+    },
+    {
+      "id": "S11",
+      "short": "Thompson, DNA evidence paper",
+      "title": "DNA Evidence in the O.J. Simpson Trial",
+      "url": "https://lawreview.colorado.edu/wp-content/uploads/2026/02/Thompson.pdf",
+      "kind": "law-review analysis",
+      "used_for": "summary of DNA results; Bundy walkway drops and rear gate; Rockingham glove; contamination disputes",
+      "reliability": "scholarly secondary; critical of some prosecution claims"
+    },
+    {
+      "id": "S12",
+      "short": "Crime Museum, forensics",
+      "title": "Forensics at the OJ Simpson Trial",
+      "url": "https://www.crimemuseum.org/crime-library/famous-murders/forensic-investigation-of-the-oj-simpson-trial",
+      "kind": "museum explainer",
+      "used_for": "evidence-handling problems; missing blood; documentation gaps; contamination claims",
+      "reliability": "secondary; accessible summary, not a primary record"
+    },
+    {
+      "id": "S13",
+      "short": "LA Times verdict timeline",
+      "title": "The Simpson Verdict: Simpson Case Timeline",
+      "url": "https://www.latimes.com/archives/la-xpm-1995-10-03-ss-52939-story.html",
+      "kind": "newspaper timeline",
+      "used_for": "trial and verdict dates; later civil trial context",
+      "reliability": "secondary"
+    },
+    {
+      "id": "S14",
+      "short": "Wikipedia overview",
+      "title": "Murder of Nicole Brown Simpson and Ron Goldman",
+      "url": "https://en.wikipedia.org/wiki/Murder_of_Nicole_Brown_Simpson_and_Ron_Goldman",
+      "kind": "encyclopaedia (orientation only)",
+      "used_for": "orientation and cross-checking names and dates; not used as the sole source for any contested claim",
+      "reliability": "tertiary; not a primary source"
+    },
+    {
+      "id": "S15",
+      "short": "DeepSeek API docs",
+      "title": "Models & Pricing; JSON Output",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "kind": "API documentation",
+      "used_for": "model name, JSON mode, token pricing for the cost estimate",
+      "reliability": "official; prices change"
+    },
+    {
+      "id": "S16",
+      "short": "LA Times, 26 Aug 1995",
+      "title": "Simpson Defense Expert Faults Blood Evidence",
+      "url": "https://www.latimes.com/archives/la-xpm-1995-08-26-mn-39126-story.html",
+      "kind": "trial reporting",
+      "used_for": "defence challenge to a Bundy walkway blood swatch; the chain-of-custody dispute",
+      "reliability": "secondary; records a contested expert opinion"
+    },
+    {
+      "id": "S17",
+      "short": "Spokesman-Review, 23 Aug 1995",
+      "title": "O.J. Trial Focuses On Footprints",
+      "url": "https://www.spokesman.com/stories/1995/aug/23/oj-trial-focuses-on-footprints-top-expert-says-he/",
+      "kind": "trial reporting",
+      "used_for": "defence expert's claim of a second set of prints; the limits of shoe-print interpretation",
+      "reliability": "secondary; contested expert claim"
+    }
+  ],
+  "places": [
+    {
+      "id": "street",
+      "name": "Bundy 人行道 / 街口",
+      "short": "街道",
+      "x": 228,
+      "y": 510,
+      "tag": "evidenced",
+      "source": [
+        "S2",
+        "S3",
+        "S5"
+      ],
+      "geometry_tag": "inferred",
+      "desc": "Bundy Avenue 的人行道，靠近 Dorothy Street 路口。1994 年 6 月 13 日 00:09 接到报警，00:13 首批巡警到达。",
+      "adjacent": [
+        "front_gate"
+      ],
+      "trace_zone": false,
+      "evidence": [
+        "paw_prints",
+        "tape"
+      ],
+      "risk": "人行道和街口在案发后被警车、媒体和围观者占用；这里的‘现场’已经被打开。"
+    },
+    {
+      "id": "front_gate",
+      "name": "前门与警戒带",
+      "short": "前门",
+      "x": 286,
+      "y": 340,
+      "tag": "evidenced",
+      "source": [
+        "S2",
+        "S3",
+        "S5"
+      ],
+      "geometry_tag": "inferred",
+      "desc": "从 Bundy 人行道进入公寓前走道的入口。现场被黄色警戒带围起；前门与后门各有警戒。",
+      "adjacent": [
+        "street",
+        "walkway_east"
+      ],
+      "trace_zone": false,
+      "evidence": [
+        "tape"
+      ],
+      "risk": "门口是人员进出最频繁的地方；你的站立位置会改变后来者对‘谁走过这里’的判断。"
+    },
+    {
+      "id": "walkway_east",
+      "name": "前走道（东段）",
+      "short": "东走道",
+      "x": 380,
+      "y": 342,
+      "tag": "evidenced",
+      "source": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "geometry_tag": "inferred",
+      "desc": "从街口通向单元门台阶的狭窄走道。走道上有血滴和血鞋印；女性死者位于台阶脚下，男性死者位于北侧花园。",
+      "adjacent": [
+        "front_gate",
+        "steps",
+        "garden",
+        "walkway_west"
+      ],
+      "trace_zone": true,
+      "evidence": [
+        "blood_drops",
+        "shoeprints"
+      ],
+      "risk": "走道本身是痕迹最密集的地方。直接踩上去，可能把血鞋印和血滴混在一起。"
+    },
+    {
+      "id": "steps",
+      "name": "台阶脚下",
+      "short": "台阶",
+      "x": 468,
+      "y": 360,
+      "tag": "evidenced",
+      "source": [
+        "S2",
+        "S4",
+        "S5"
+      ],
+      "geometry_tag": "inferred",
+      "desc": "通往单元门的台阶底部。Nicole Brown Simpson 俯卧在此，赤足，黑色连衣裙；脚底没有血。",
+      "adjacent": [
+        "walkway_east",
+        "landing"
+      ],
+      "trace_zone": true,
+      "evidence": [
+        "nicole_body",
+        "clean_soles",
+        "blood_pool"
+      ],
+      "risk": "尸体周围的血泊会随着移动、覆盖和拍照顺序改变形状；先做什么，决定后来能看到什么。"
+    },
+    {
+      "id": "landing",
+      "name": "前门 / 平台",
+      "short": "前门平台",
+      "x": 486,
+      "y": 408,
+      "tag": "evidenced",
+      "source": [
+        "S2"
+      ],
+      "geometry_tag": "inferred",
+      "desc": "单元门前的小平台。前门开着，但没有强行进入的痕迹；室内没有发现血迹、翻动或搏斗痕迹。两个孩子睡在屋内。",
+      "adjacent": [
+        "steps"
+      ],
+      "trace_zone": true,
+      "evidence": [
+        "front_door",
+        "children"
+      ],
+      "risk": "门内是另一个边界。进去看孩子是必要的人道行动，也会把‘现场’的边界向外推。"
+    },
+    {
+      "id": "garden",
+      "name": "北侧花园 / 围栏",
+      "short": "北花园",
+      "x": 590,
+      "y": 278,
+      "tag": "evidenced",
+      "source": [
+        "S2",
+        "S3",
+        "S5"
+      ],
+      "geometry_tag": "inferred",
+      "desc": "走道北侧的小花园和围栏。Ronald Goldman 半坐式倒在围栏边；附近有白色信封、左手皮手套、蓝色针织帽和寻呼机。",
+      "adjacent": [
+        "walkway_east",
+        "walkway_west"
+      ],
+      "trace_zone": true,
+      "evidence": [
+        "goldman_body",
+        "glove_left",
+        "knit_cap",
+        "envelope",
+        "pager"
+      ],
+      "risk": "花园很窄，证词说尸体所在的空间不到 6 英尺乘 4 英尺。站立、拍照、取物都容易碰到旁边的痕迹。"
+    },
+    {
+      "id": "walkway_west",
+      "name": "走道（西段）",
+      "short": "西走道",
+      "x": 750,
+      "y": 342,
+      "tag": "evidenced",
+      "source": [
+        "S2",
+        "S3"
+      ],
+      "geometry_tag": "inferred",
+      "desc": "走道向西延伸至后门。血鞋印朝后门方向，约走到一半变淡；旁边有血滴。",
+      "adjacent": [
+        "walkway_east",
+        "garden",
+        "rear_gate"
+      ],
+      "trace_zone": true,
+      "evidence": [
+        "blood_drops_west",
+        "shoeprints_west"
+      ],
+      "risk": "这是‘离开方向’的关键段落。鞋印的间距和血滴的位置，只有保持原状才有意义。"
+    },
+    {
+      "id": "rear_gate",
+      "name": "后门",
+      "short": "后门",
+      "x": 908,
+      "y": 340,
+      "tag": "evidenced",
+      "source": [
+        "S2",
+        "S3",
+        "S8"
+      ],
+      "geometry_tag": "inferred",
+      "desc": "走道西端的后门，通向后面的巷子和车库。门的内外都有血；下方横档有血滴，顶部有涂抹痕。",
+      "adjacent": [
+        "walkway_west",
+        "alley"
+      ],
+      "trace_zone": true,
+      "evidence": [
+        "gate_blood"
+      ],
+      "risk": "后门是现场与外界的分界。门开、门关、谁碰过门，都会改变‘从哪里离开’这一推断。"
+    },
+    {
+      "id": "alley",
+      "name": "后巷 / 车库",
+      "short": "后巷",
+      "x": 982,
+      "y": 470,
+      "tag": "evidenced",
+      "source": [
+        "S2",
+        "S3"
+      ],
+      "geometry_tag": "inferred",
+      "desc": "公寓后方的巷子、车库和停车位。地面有一滴血和零钱；一辆 Jeep 的副驾驶门微开。",
+      "adjacent": [
+        "rear_gate"
+      ],
+      "trace_zone": false,
+      "evidence": [
+        "jeep",
+        "driveway_blood"
+      ],
+      "risk": "后巷在案发后被警车和人员使用；这里的血迹尤其容易被踩踏或解释成‘无关’。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "nicole_body",
+      "name": "Nicole Brown Simpson",
+      "label": "NBS",
+      "place": "steps",
+      "x": 452,
+      "y": 350,
+      "kind": "body",
+      "tag": "evidenced",
+      "source": [
+        "S2",
+        "S4",
+        "S5"
+      ],
+      "desc": "女性死者位于台阶脚下，俯卧，赤足，穿黑色连衣裙。走道和台阶上有大量血迹。",
+      "inspect": "先记录位置和姿态，不要移动。她的脚底是干的——这一点后来被用来推断她先倒下。",
+      "collectable": false,
+      "core": true,
+      "measure": "与 Goldman 相距约 4 英尺 10 英寸（庭审报道，S6）。先记录姿态、朝向和与台阶的距离。"
+    },
+    {
+      "id": "clean_soles",
+      "name": "干净的脚底",
+      "label": "SOLES",
+      "place": "steps",
+      "x": 430,
+      "y": 376,
+      "kind": "observation",
+      "tag": "evidenced",
+      "source": [
+        "S4",
+        "S10"
+      ],
+      "desc": "Lange 作证说，Nicole 的脚底没有血。Goldman 的鞋底则有血。",
+      "inspect": "这是一个观察，不是结论。它可以支持‘她先倒下’，但不能单独证明先后顺序。",
+      "collectable": false,
+      "core": true,
+      "measure": "脚底无血；与旁边血泊和走道血迹的位置相对照。"
+    },
+    {
+      "id": "blood_pool",
+      "name": "台阶旁血泊",
+      "label": "POOL",
+      "place": "steps",
+      "x": 490,
+      "y": 378,
+      "kind": "trace",
+      "tag": "evidenced",
+      "source": [
+        "S2",
+        "S4"
+      ],
+      "desc": "女性死者周围的血泊，沿走道和台阶分布。",
+      "inspect": "血泊的形状会被移动、覆盖、清洗和拍照角度改变。先拍全景，再拍近景。",
+      "collectable": false,
+      "core": true,
+      "measure": "记录血泊与尸体、台阶、走道的相对位置；血泊形状会因移动和拍照角度改变。"
+    },
+    {
+      "id": "goldman_body",
+      "name": "Ronald Goldman",
+      "label": "RG",
+      "place": "garden",
+      "x": 596,
+      "y": 268,
+      "kind": "body",
+      "tag": "evidenced",
+      "source": [
+        "S2",
+        "S3",
+        "S5"
+      ],
+      "desc": "男性死者位于走道北侧的小花园，半坐式倾倒，身体倚着北侧围栏；身着衣物，附近有信封和手套。",
+      "inspect": "尸体所在的花园非常窄。先记录他与围栏、走道、信封的相对位置，再考虑进入。",
+      "collectable": false,
+      "core": true,
+      "measure": "记录身体与北侧围栏、走道、信封的距离。证词说这个花园空间很窄。"
+    },
+    {
+      "id": "glove_left",
+      "name": "左手皮手套",
+      "label": "GLOVE",
+      "place": "garden",
+      "x": 638,
+      "y": 302,
+      "kind": "object",
+      "tag": "evidenced",
+      "source": [
+        "S2",
+        "S8"
+      ],
+      "desc": "一只左手棕色皮手套，位于尸体附近的植物下。后来在 Rockingham 发现另一只右手手套。",
+      "inspect": "手套是本案最著名的物证之一，也是最容易被‘试戴’和‘展示’改变语境的物证。先拍照、量位置、再装袋。",
+      "collectable": true,
+      "core": true,
+      "measure": "记录手套与尸体、植物、走道的相对位置；不要用手套去“试”什么。"
+    },
+    {
+      "id": "knit_cap",
+      "name": "蓝色针织帽",
+      "label": "CAP",
+      "place": "garden",
+      "x": 648,
+      "y": 274,
+      "kind": "object",
+      "tag": "evidenced",
+      "source": [
+        "S2",
+        "S8"
+      ],
+      "desc": "一顶蓝色针织帽，位于尸体附近。",
+      "inspect": "帽子可能有头发、纤维和汗液。先拍照记录它与尸体的距离，再决定是否装袋。",
+      "collectable": true,
+      "core": true,
+      "measure": "记录帽子与尸体、手套、信封的相对位置。"
+    },
+    {
+      "id": "envelope",
+      "name": "装眼镜的白色信封",
+      "label": "ENV",
+      "place": "garden",
+      "x": 604,
+      "y": 316,
+      "kind": "object",
+      "tag": "evidenced",
+      "source": [
+        "S2",
+        "S8"
+      ],
+      "desc": "白色信封，内装 Nicole 母亲留在 Mezzaluna 的眼镜；Goldman 下班后带来归还。",
+      "inspect": "信封把 Goldman 和这个门口连起来：他是来送东西的。它也可能沾有血、指纹或鞋印。",
+      "collectable": true,
+      "core": true,
+      "measure": "记录信封与尸体、走道、前门的方向；它是 Goldman 来送眼镜的线索。"
+    },
+    {
+      "id": "pager",
+      "name": "Goldman 的寻呼机",
+      "label": "PAGER",
+      "place": "garden",
+      "x": 560,
+      "y": 256,
+      "kind": "object",
+      "tag": "evidenced",
+      "source": [
+        "S2"
+      ],
+      "desc": "Riske 在花园北侧、围栏外的小路上看到一只寻呼机；他用来确认 Goldman 是否还活着。",
+      "inspect": "寻呼机在尸体北侧、围栏外。它提醒你：现场边界不止一道。",
+      "collectable": true,
+      "core": false,
+      "measure": "记录寻呼机在花园北侧、围栏外的位置。"
+    },
+    {
+      "id": "blood_drops",
+      "name": "走道东段血滴",
+      "label": "DROPS",
+      "place": "walkway_east",
+      "x": 610,
+      "y": 332,
+      "kind": "trace",
+      "tag": "evidenced",
+      "source": [
+        "S2",
+        "S3",
+        "S7",
+        "S11"
+      ],
+      "desc": "走道东段、尸体附近的血滴；部分位于血鞋印左侧。控方后来称其中一些与 O.J. Simpson 的 DNA 一致；辩方质疑采集与污染。",
+      "inspect": "血滴的位置、间距和左右关系，比‘有血’更重要。先拍带比例尺的全景，再取样本；没有比例尺的照片很难在法庭上定位。",
+      "collectable": true,
+      "core": true,
+      "measure": "记录东段血滴与鞋印的左右关系、间距和方向；没有比例尺的照片很难定位。"
+    },
+    {
+      "id": "shoeprints",
+      "name": "走道东段血鞋印",
+      "label": "PRINTS",
+      "place": "walkway_east",
+      "x": 650,
+      "y": 354,
+      "kind": "trace",
+      "tag": "evidenced",
+      "source": [
+        "S3",
+        "S6",
+        "S17"
+      ],
+      "desc": "走道东段的血鞋印，朝西往后门方向；再往西走到一半左右变淡。辩方专家后来称还看到另一组不同纹路的印痕。",
+      "inspect": "先判断方向、间距和是否只有一组。不要踩在印痕上；也不要为了让照片好看而改变光线角度。",
+      "collectable": false,
+      "core": true,
+      "measure": "记录鞋印方向、间距和在哪一段变淡；不要只拍一张“好看的”特写。"
+    },
+    {
+      "id": "gate_blood",
+      "name": "后门血迹",
+      "label": "GATE",
+      "place": "rear_gate",
+      "x": 908,
+      "y": 318,
+      "kind": "trace",
+      "tag": "evidenced",
+      "source": [
+        "S2",
+        "S8",
+        "S9",
+        "S7"
+      ],
+      "desc": "后门内外都有血：下方横档有血滴，顶部有涂抹痕。1996 年辩方用照片质疑警方对血迹数量的描述。",
+      "inspect": "先记录门是开是关、血在门的内侧还是外侧。不同位置支持不同的‘离开’故事。",
+      "collectable": true,
+      "core": true,
+      "measure": "分别记录门内、门外、下横档和顶部的血；数量与形状有争议。"
+    },
+    {
+      "id": "paw_prints",
+      "name": "狗爪血印",
+      "label": "PAWS",
+      "place": "street",
+      "x": 242,
+      "y": 420,
+      "kind": "trace",
+      "tag": "evidenced",
+      "source": [
+        "S3"
+      ],
+      "desc": "Riske 和 Rossi 看到狗的血爪印从走道延伸到 Bundy 人行道，再沿 Dorothy 向西。",
+      "inspect": "狗爪印说明狗在血里走过，也说明现场在警察到达前已经被动物扰动。它们不是‘无关的脏乱’。",
+      "collectable": false,
+      "core": true,
+      "measure": "记录爪印从走道到 Bundy、再沿 Dorothy 向西的路径。"
+    },
+    {
+      "id": "front_door",
+      "name": "开着的前门",
+      "label": "DOOR",
+      "place": "landing",
+      "x": 486,
+      "y": 408,
+      "kind": "observation",
+      "tag": "evidenced",
+      "source": [
+        "S2",
+        "S5"
+      ],
+      "desc": "单元门前门开着，但没有强行进入的痕迹；室内没有发现血迹、翻动、打斗或翻箱倒柜的迹象。",
+      "inspect": "门开着不等于有人进去过。先记录门的状态、门锁和室内是否被翻动，再决定是否进入。",
+      "collectable": false,
+      "core": true,
+      "measure": "记录门是开是关、门锁状态、室内是否被翻动；门开着不等于有人进入。"
+    },
+    {
+      "id": "children",
+      "name": "屋内的两个孩子",
+      "label": "CHILDREN",
+      "place": "landing",
+      "x": 520,
+      "y": 440,
+      "kind": "person",
+      "tag": "evidenced",
+      "source": [
+        "S2",
+        "S5"
+      ],
+      "desc": "Nicole 的两个孩子睡在屋内。Riske 和同事后来从车库把他们带出，交给警察。",
+      "inspect": "这是现场的伦理核心：救人、保护孩子和保存现场可能互相冲突。先确认安全，再记录你做了什么。",
+      "collectable": false,
+      "core": true,
+      "measure": "记录孩子的位置、状态和后来由谁带出；不要把他们的脸或姓名放进公开记录。"
+    },
+    {
+      "id": "jeep",
+      "name": "Jeep（副驾驶门微开）",
+      "label": "JEEP",
+      "place": "alley",
+      "x": 842,
+      "y": 470,
+      "kind": "object",
+      "tag": "evidenced",
+      "source": [
+        "S2",
+        "S3"
+      ],
+      "desc": "后 driveway 停着一辆 Jeep，副驾驶门约开了三英寸。",
+      "inspect": "车门微开是‘有人匆忙离开’的诱人线索，但也可能只是日常状态。先记录，不要替它编故事。",
+      "collectable": false,
+      "core": false,
+      "measure": "记录 Jeep 的位置、车门开合程度和与后门的相对关系。"
+    },
+    {
+      "id": "driveway_blood",
+      "name": "后 driveway 血滴与零钱",
+      "label": "DRIVE",
+      "place": "alley",
+      "x": 866,
+      "y": 442,
+      "kind": "trace",
+      "tag": "evidenced",
+      "source": [
+        "S3",
+        "S2"
+      ],
+      "desc": "后 driveway 地面有一滴血和一些零钱；Riske 后来也看到这滴血。",
+      "inspect": "后巷的血滴把走道上的‘离开方向’延伸到现场之外。它和零钱的关系，可能只是巧合。",
+      "collectable": true,
+      "core": false,
+      "measure": "记录血滴与零钱、车库、后门的相对位置；相关不等于因果。"
+    },
+    {
+      "id": "tape",
+      "name": "黄色警戒带",
+      "label": "TAPE",
+      "place": "front_gate",
+      "x": 286,
+      "y": 318,
+      "kind": "context",
+      "tag": "evidenced",
+      "source": [
+        "S3",
+        "S2"
+      ],
+      "desc": "现场被黄色警戒带围起，前后各有警戒。但在警戒带拉起之前，已经有多人、一只狗和媒体靠近。",
+      "inspect": "警戒带不是时间机器。它标出的是‘从现在起’，不是‘从未有人来过’。",
+      "collectable": false,
+      "core": true,
+      "measure": "记录警戒带拉起的时间、范围和谁在带内。"
+    },
+    {
+      "id": "fourteen_officers",
+      "name": "约 14 名警察到过现场",
+      "label": "OFFICERS",
+      "place": "front_gate",
+      "x": 318,
+      "y": 304,
+      "kind": "context",
+      "tag": "evidenced",
+      "source": [
+        "S2"
+      ],
+      "desc": "Riske 作证说，在 Phillips 和 Fuhrman 等侦探到达前，已有约 14 名警察到过现场。",
+      "inspect": "这不是说他们都破坏了证据，而是说‘未被触碰的现场’从来不存在。你要记录谁在什么时候做了什么。",
+      "collectable": false,
+      "core": true,
+      "measure": "记录你能确认的到场人数、时间和行动；数字本身不是“污染”的证明。"
+    },
+    {
+      "id": "media_scanner",
+      "name": "媒体扫描警用无线电",
+      "label": "MEDIA",
+      "place": "street",
+      "x": 258,
+      "y": 492,
+      "kind": "context",
+      "tag": "evidenced",
+      "source": [
+        "S2"
+      ],
+      "desc": "Riske 选择用电话而不是无线电报告，因为媒体会扫描警用频率，可能比增援更早到达。",
+      "inspect": "信息传播也是现场的一部分。谁先知道、谁先到场，会改变证据的处境。",
+      "collectable": false,
+      "core": false,
+      "measure": "记录信息如何传播、谁先到场；这不是物证，但会影响现场。"
+    },
+    {
+      "id": "blood_drops_west",
+      "name": "走道西段血滴（渐淡）",
+      "label": "DROPS-W",
+      "place": "walkway_west",
+      "x": 760,
+      "y": 332,
+      "kind": "trace",
+      "tag": "evidenced",
+      "source": [
+        "S2",
+        "S3",
+        "S7",
+        "S11"
+      ],
+      "desc": "走道西段的血滴，靠近后门；鞋印在这一段逐渐变淡。",
+      "inspect": "西段是“离开方向”的最后一截。先记录血滴与鞋印的关系，再决定是否取样。",
+      "measure": "记录西段血滴与渐淡鞋印的位置；这一段支持“朝后门离开”的方向，不单独指认人。",
+      "collectable": true,
+      "core": false
+    },
+    {
+      "id": "shoeprints_west",
+      "name": "走道西段血鞋印（渐淡）",
+      "label": "PRINTS-W",
+      "place": "walkway_west",
+      "x": 792,
+      "y": 354,
+      "kind": "trace",
+      "tag": "evidenced",
+      "source": [
+        "S3",
+        "S6",
+        "S17"
+      ],
+      "desc": "走道西段、接近后门的血鞋印；约走到一半变淡，方向朝后门。",
+      "inspect": "先判断印痕在哪里变淡、间距是否一致；不要把“变淡”解释成“跑”。",
+      "measure": "记录渐淡的位置、间距和方向；不要用没有来源的步幅数字补故事。",
+      "collectable": false,
+      "core": true
+    }
+  ],
+  "claims": [
+    {
+      "id": "nicole_first",
+      "text": "Nicole 先遭到攻击；Goldman 后来才到。",
+      "tag": "inferred",
+      "support": [
+        "nicole_body",
+        "clean_soles",
+        "blood_pool",
+        "envelope"
+      ],
+      "requires": [
+        "nicole_body",
+        "clean_soles"
+      ],
+      "source": [
+        "S4",
+        "S10"
+      ],
+      "note": "干净的脚底支持‘她先倒下’，但先后顺序仍是推断，不是现场自动写出的结论。"
+    },
+    {
+      "id": "goldman_interrupted",
+      "text": "Goldman 在送眼镜时撞见袭击，随后被杀。",
+      "tag": "inferred",
+      "support": [
+        "goldman_body",
+        "envelope",
+        "glove_left",
+        "knit_cap"
+      ],
+      "requires": [
+        "goldman_body",
+        "envelope"
+      ],
+      "source": [
+        "S2",
+        "S3",
+        "S5"
+      ],
+      "note": "信封、眼镜和尸体位置支持这个版本；它仍是侦探的重构，不是目击证词。"
+    },
+    {
+      "id": "rear_exit",
+      "text": "袭击者沿走道向西，从后门离开。",
+      "tag": "inferred",
+      "support": [
+        "shoeprints_west",
+        "gate_blood",
+        "blood_drops_west"
+      ],
+      "requires": [
+        "shoeprints_west",
+        "gate_blood"
+      ],
+      "source": [
+        "S3",
+        "S2"
+      ],
+      "note": "这是现场最强的一组方向性痕迹；但‘谁’离开、几个人离开，仍不能由鞋印单独确定。"
+    },
+    {
+      "id": "front_entry",
+      "text": "袭击者是从 Bundy 前门进入现场的。",
+      "tag": "inferred",
+      "support": [
+        "tape",
+        "paw_prints"
+      ],
+      "requires": [
+        "front_door",
+        "shoeprints"
+      ],
+      "source": [],
+      "note": "现场不能确定入口。前门、后门、围栏或车库都可能；不要把‘最方便的入口’当成‘实际入口’。",
+      "eval": "underdetermined"
+    },
+    {
+      "id": "single_assailant",
+      "text": "只有一名袭击者。",
+      "tag": "inferred",
+      "support": [
+        "shoeprints",
+        "shoeprints_west",
+        "goldman_body",
+        "nicole_body"
+      ],
+      "requires": [
+        "shoeprints",
+        "goldman_body"
+      ],
+      "source": [
+        "S6",
+        "S17"
+      ],
+      "note": "控方的单人理论；辩方和部分专家提出过第二组鞋印和空间狭窄的问题。",
+      "eval": "underdetermined"
+    },
+    {
+      "id": "left_hand_bleeding",
+      "text": "袭击者左手受伤并流血。",
+      "tag": "inferred",
+      "support": [
+        "blood_drops",
+        "blood_drops_west",
+        "shoeprints"
+      ],
+      "requires": [
+        "blood_drops",
+        "shoeprints"
+      ],
+      "source": [
+        "S2",
+        "S7"
+      ],
+      "note": "血滴位于鞋印左侧，是控方解释；辩方质疑血滴来源和采集过程。",
+      "eval": "contested"
+    },
+    {
+      "id": "scene_contaminated",
+      "text": "现场在正式取证前已被多人、动物和媒体干扰。",
+      "tag": "evidenced",
+      "support": [
+        "paw_prints",
+        "fourteen_officers",
+        "media_scanner",
+        "tape",
+        "children"
+      ],
+      "requires": [
+        "fourteen_officers",
+        "paw_prints"
+      ],
+      "source": [
+        "S2",
+        "S3",
+        "S12"
+      ],
+      "note": "‘被干扰’不等于‘证据无效’。程度、时间和影响都需要具体记录。"
+    },
+    {
+      "id": "robbery",
+      "text": "这是一起抢劫或入室盗窃。",
+      "tag": "inferred",
+      "support": [
+        "front_door",
+        "children"
+      ],
+      "requires": [
+        "front_door"
+      ],
+      "contradicted": [
+        "front_door"
+      ],
+      "source": [
+        "S5"
+      ],
+      "note": "早期报道说没有抢劫/入室证据，室内没有翻动；不要把‘门开着’当成‘被闯入’。",
+      "eval": "contradicted"
+    },
+    {
+      "id": "weapon_recovered",
+      "text": "现场找到了凶器。",
+      "tag": "inferred",
+      "support": [],
+      "requires": [],
+      "source": [],
+      "note": "现场没有找到可确认的凶器。没有找到，不等于没有使用；也不等于可以补一个。",
+      "eval": "not_establishable"
+    }
+  ],
+  "timeline": [
+    {
+      "time": "6:30 pm",
+      "text": "Nicole、孩子和亲友在 Mezzaluna 餐厅吃饭。",
+      "source": [
+        "S1"
+      ]
+    },
+    {
+      "time": "8:00 pm",
+      "text": "Nicole 和孩子离开餐厅，顺路买冰淇淋。",
+      "source": [
+        "S1"
+      ]
+    },
+    {
+      "time": "9:15 pm",
+      "text": "Nicole 的姐姐打电话到餐厅，说母亲的眼镜落下了。",
+      "source": [
+        "S1"
+      ]
+    },
+    {
+      "time": "9:48–9:50 pm",
+      "text": "Goldman 下班，带着装眼镜的白色信封离开餐厅。",
+      "source": [
+        "S1"
+      ]
+    },
+    {
+      "time": "9:45–9:50 pm",
+      "text": "Simpson 与 Kaelin 从麦当劳回到 Rockingham。",
+      "source": [
+        "S1"
+      ]
+    },
+    {
+      "time": "10:15 pm",
+      "text": "邻居 Fenjves 听到狗持续叫和哀鸣。",
+      "source": [
+        "S1"
+      ]
+    },
+    {
+      "time": "10:25 pm",
+      "text": "limo 司机 Allan Park 到达 Rockingham。",
+      "source": [
+        "S1"
+      ]
+    },
+    {
+      "time": "10:40 pm",
+      "text": "Kaelin 听到 guest house 外墙三声闷响。",
+      "source": [
+        "S1"
+      ]
+    },
+    {
+      "time": "约 10:55 pm",
+      "text": "遛狗的人在街上遇到 Nicole 的 Akita；狗腿上有血。",
+      "source": [
+        "S14",
+        "S1"
+      ]
+    },
+    {
+      "time": "约 11:00 pm",
+      "text": "Simpson 从屋里出来见 limo 司机；11:15 离开，11:45 飞芝加哥。",
+      "source": [
+        "S1"
+      ]
+    },
+    {
+      "time": "12:09 am",
+      "text": "巡警接到报警；12:13 到达 875 S Bundy。",
+      "source": [
+        "S2"
+      ]
+    },
+    {
+      "time": "约 12:10 am",
+      "text": "路人发现两具尸体；狗带人来到现场。",
+      "source": [
+        "S1",
+        "S5"
+      ]
+    },
+    {
+      "time": "12:45 am",
+      "text": "急救人员确认两人已经死亡。",
+      "source": [
+        "S14",
+        "S5"
+      ]
+    },
+    {
+      "time": "约 1:30 am",
+      "text": "Sgt. Rossi 到达，开始巡视现场。你的模拟从这里开始。",
+      "source": [
+        "S3"
+      ]
+    },
+    {
+      "time": "约 2:00 am",
+      "text": "Phillips 和 Fuhrman 到达；随后 Vannatter 到达。",
+      "source": [
+        "S3",
+        "S2"
+      ]
+    },
+    {
+      "time": "4:10–4:15 am",
+      "text": "Rossi 离开；你的记录班次结束。",
+      "source": [
+        "S3"
+      ]
+    },
+    {
+      "time": "约 5:00 am",
+      "text": "侦探到 Rockingham；5:40–5:50 Fuhrman 翻墙；随后发现右手手套。",
+      "source": [
+        "S1",
+        "S14"
+      ]
+    }
+  ],
+  "epilogue": [
+    {
+      "title": "后来的证据",
+      "text": "DNA 检测把 Bundy 走道上的若干血滴和后门血迹与 O.J. Simpson 联系起来；Rockingham 的右手手套与 Bundy 的左手手套配成一对。辩方则集中攻击采集、保存、EDTA 和污染。",
+      "source": [
+        "S7",
+        "S11",
+        "S16"
+      ]
+    },
+    {
+      "title": "审判",
+      "text": "1995 年 10 月 3 日，刑事陪审团裁定 Simpson 无罪。1997 年民事审判认定他对两人的死亡负有责任。这个模拟不把任何一个结果当作‘现场自动给出的答案’。",
+      "source": [
+        "S13",
+        "S14"
+      ]
+    },
+    {
+      "title": "为什么不是电影",
+      "text": "电影可以让镜头俯瞰整个院子，把时间压缩成一条线，把证据放在观众面前。模拟让你只能从一个位置看，只能做有限的动作，并承担记录被后来者使用或攻击的后果。历史课要学的不是‘猜中结局’，而是‘知识如何被做出来，又如何在制度里被检验’。",
+      "source": []
+    }
+  ],
+  "npc": {
+    "name": "A. Reyes",
+    "role": "值班侦探（合成人物）",
+    "tag": "invented",
+    "start_place": "walkway_east",
+    "background": [
+      "你是 A. Reyes，洛杉矶警局 Robbery-Homicide 的值班侦探。你是为这个教学模拟合成的角色，不是 Tom Lange、Philip Vannatter、Mark Fuhrman 或任何真实警员。",
+      "现在是 1994 年 6 月 13 日凌晨，地点是 875 South Bundy Drive。两名死者：Nicole Brown Simpson 和 Ronald Goldman。现场已被警戒带围起，但已经被多人、一只狗和媒体靠近。",
+      "你的目标：保存现场、确认受害者、建立时间线、保护证据链、给接班的侦探做简报。你不负责在凌晨四点宣布谁是凶手。",
+      "你只知道现场能感知的和下面列出的有来源事实。你不知道审判结果、DNA 结果或后来的争议。不要使用后见之明。",
+      "你可以选择说话、观察、拍照、放置标记、采集、测量、移动到相邻位置、请求支援，或者什么都不做。",
+      "世界会检查你的动作是否可能；你不能用语言声称自己做了世界不允许的事。"
+    ],
+    "facts": [
+      "女性死者俯卧在通往单元门的台阶脚下，赤足，黑色连衣裙；脚底没有血。",
+      "男性死者半坐式倒在走道北侧的小花园，身体倚着北侧围栏；附近有白色信封、左手皮手套、蓝色针织帽和寻呼机。",
+      "走道上有血滴和血鞋印；鞋印朝西，往后门方向，约走一半变淡。",
+      "后门内外都有血；后 driveway 有一滴血和零钱；一辆 Jeep 的副驾驶门微开。",
+      "狗的血爪印从走道延伸到 Bundy 人行道，再沿 Dorothy 向西。",
+      "前门开着，但没有强行进入的痕迹；室内没有发现血迹、翻动或搏斗痕迹；两个孩子睡在屋内。",
+      "现场在侦探到达前已有约 14 名警察到过；媒体会扫描警用无线电。",
+      "现场本身不能指认一名具体的凶手；不要因为某个人是公众人物就把他当成嫌疑人。",
+      "两名死者相距约 4 英尺 10 英寸；花园空间很窄。",
+      "案发时间只能大致估计；狗在 10:15 左右开始叫，尸体在午夜后被发现。"
+    ],
+    "limits": [
+      "不要发明时间、测量、姓名、DNA 结果或目击者。",
+      "不要声称现场证明了谁有罪。",
+      "不要建议伪造、藏匿或‘补做’证据。",
+      "不要使用 1994 年 6 月 13 日凌晨之后才公开的信息。",
+      "如果事实不在给你的材料里，说‘没有记录’或‘现在不能确定’。"
+    ]
+  },
+  "debrief": {
+    "core_evidence": [
+      "nicole_body",
+      "goldman_body",
+      "glove_left",
+      "knit_cap",
+      "envelope",
+      "blood_drops",
+      "shoeprints",
+      "gate_blood",
+      "paw_prints",
+      "front_door",
+      "children",
+      "tape"
+    ],
+    "questions": [
+      "你的记录里，哪一件东西是‘看见’的，哪一件是‘推断’的？",
+      "如果你先装袋再拍照，后来的人还能知道它原来在哪里吗？",
+      "如果后门是开的，你能不能仅凭这一点说袭击者从后门离开？",
+      "如果你在走道上踩了一脚，你能在记录里诚实地写下这件事吗？"
+    ]
+  }
+}

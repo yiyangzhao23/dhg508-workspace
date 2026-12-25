@@ -72,10 +72,30 @@ for i in 0..<lastPage {
         return a.boundingBox.minX < b.boundingBox.minX
     }
     var lines: [String] = []
+    var tokens: [[String: Any]] = []
     for obs in observations {
-        if let top = obs.topCandidates(1).first { lines.append(top.string) }
+        guard let c = obs.topCandidates(1).first else { continue }
+        lines.append(c.string)
+        // per-word bounding boxes (normalised, origin flipped to top-left) for highlighting
+        c.string.enumerateSubstrings(in: c.string.startIndex..<c.string.endIndex, options: .byWords) { sub, range, _, _ in
+            guard let word = sub, !word.isEmpty, let box = try? c.boundingBox(for: range) else { return }
+            let b = box.boundingBox
+            tokens.append([
+                "t": word,
+                "x": Double(b.minX),
+                "y": Double(1.0 - b.maxY),
+                "w": Double(b.width),
+                "h": Double(b.height),
+            ])
+        }
     }
     let txtPath = (outdir as NSString).appendingPathComponent(String(format: "page-%03d.txt", i + 1))
     try? (lines.joined(separator: "\n") + "\n").write(toFile: txtPath, atomically: true, encoding: .utf8)
-    print("page \(i + 1)/\(doc.pageCount) chars=\(lines.joined().count)")
+
+    // same page, but as tokens + boxes -> page-NNN.json (lets the app underline the match)
+    let jsonPath = (outdir as NSString).appendingPathComponent(String(format: "page-%03d.json", i + 1))
+    if let data = try? JSONSerialization.data(withJSONObject: ["page": i + 1, "tokens": tokens], options: []) {
+        try? data.write(to: URL(fileURLWithPath: jsonPath))
+    }
+    print("page \(i + 1)/\(doc.pageCount) chars=\(lines.joined().count) tokens=\(tokens.count)")
 }
